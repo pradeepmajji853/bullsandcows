@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { io } from 'socket.io-client';
 
-// In production, connect to the deployed backend (set VITE_SERVER_URL env var).
-// In development, connect to the local backend on port 3001.
-const SERVER_URL = import.meta.env.VITE_SERVER_URL || 'http://localhost:3001';
+// In production the client is served by the same server, so connect to origin.
+// In development connect to the local backend port.
+const SERVER_URL = import.meta.env.PROD
+  ? window.location.origin
+  : 'http://localhost:3001';
 
 export function useSocket() {
   const socketRef = useRef(null);

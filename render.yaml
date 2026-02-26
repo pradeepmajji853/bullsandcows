@@ -1,23 +1,17 @@
-# Render Blueprint — deploy only the backend server
-# Frontend is deployed separately on Vercel.
+# Render Blueprint — single Web Service
+# Builds the React client, then runs the Express server which serves everything.
 #
-# How to deploy:
-# 1. Push this repo to GitHub
-# 2. Go to https://render.com → New → Blueprint
-# 3. Connect your repo → Render auto-reads this file
-# 4. After deploy, copy the Render URL and set it as
-#    VITE_SERVER_URL in your Vercel project environment variables.
+# Deploy:
+# 1. Push repo to GitHub
+# 2. Render → New → Blueprint → connect repo → Apply
 
 services:
   - type: web
-    name: bulls-and-cows-api
+    name: bulls-and-cows
     runtime: node
     plan: free
-    rootDir: server
-    buildCommand: npm install
-    startCommand: NODE_ENV=production node src/index.js
+    buildCommand: cd client && npm install && npm run build && cd ../server && npm install
+    startCommand: cd server && NODE_ENV=production node src/index.js
     envVars:
       - key: NODE_ENV
         value: production
-      - key: CLIENT_URL
-        sync: false  # Set this to your Vercel frontend URL after deploying
